@@ -1,0 +1,16 @@
+# Car Simulation Dependencies
+# Tested with Python 3.12
+
+# Core simulator
+metadrive-simulator==0.2.6.0
+
+# MetaDrive compatibility fixes for older version
+panda3d-gltf==0.13
+panda3d-simplepbr==0.9
+
+# OpenAI Gym (required by MetaDrive 0.2.6.0)
+gym==0.25.2
+shimmy>=0.2.0
+
+# Core dependencies
+numpy>=1.24.0
