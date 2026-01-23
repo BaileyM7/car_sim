@@ -491,6 +491,7 @@ def main():
     parser.add_argument("--no-render", action="store_true", help="Disable 3D rendering")
     parser.add_argument("--demo", action="store_true", help="Run automated demo")
     parser.add_argument("--demo-duration", type=float, default=30.0, help="Demo duration in seconds")
+    parser.add_argument("--api", action="store_true", help="Run API server mode (expose via HTTP)")
     parser.add_argument("--width", type=int, default=1280, help="Window width (default: 1280)")
     parser.add_argument("--height", type=int, default=720, help="Window height (default: 720)")
     parser.add_argument("--simple-map", action="store_true", help="Use simple straight road")
@@ -541,7 +542,10 @@ def main():
     time.sleep(0.5)
 
     try:
-        if args.demo:
+        if args.api:
+            from api_server import run_api_server
+            run_api_server(queue)
+        elif args.demo:
             run_demo(queue, args.demo_duration)
         else:
             run_interactive(queue)
